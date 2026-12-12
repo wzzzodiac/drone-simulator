@@ -4,50 +4,49 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#11191e">
-  <meta name="description" content="3D drone ring course built with Three.js. Fly through checkpoints using mouse or touch controls.">
+  <meta name="description" content="Fly through rings with your mouse or touchscreen.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-  <title>Drone Simulator // Ring Course Lab</title>
+  <title>Drone Simulator · WZC</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛸</text></svg>">
   <link rel="stylesheet" href="style.css?v=hangar-1">
 </head>
 <body>
   <main class="shell">
-    <header class="topbar"><a href="https://wzzzodiac.github.io/" class="brand">W.ZC <span>/ FLIGHT LAB</span></a><h1>Drone Simulator <small>02</small></h1><a href="https://github.com/wzzzodiac/drone-simulator" target="_blank" rel="noreferrer">Source ↗</a></header>
+    <header class="topbar"><a href="https://wzzzodiac.github.io/" class="brand">W.ZC <span>/ HUB</span></a><h1>Drone Simulator</h1><a href="https://github.com/wzzzodiac/drone-simulator" target="_blank" rel="noreferrer">Source ↗</a></header>
     <div class="layout">
       <section class="flight-panel" aria-label="Flight deck">
         <div class="hud-strip">
-          <div><span>CHECKPOINTS</span><strong id="ringsReadout">0 / 12</strong></div>
-          <div><span>AIRFRAME</span><strong id="strikesReadout">○ ○ ○</strong></div>
-          <div><span>FLIGHT TIME</span><strong id="timeReadout">0.00 s</strong></div>
-          <div><span>PERSONAL BEST</span><strong id="bestReadout">—</strong></div>
+          <div><span>RINGS</span><strong id="ringsReadout">0 / 12</strong></div>
+          <div><span>LIVES</span><strong id="strikesReadout">○ ○ ○</strong></div>
+          <div><span>TIME</span><strong id="timeReadout">0.00 s</strong></div>
+          <div><span>BEST</span><strong id="bestReadout">—</strong></div>
         </div>
         <div class="game-card">
-          <div class="game-head"><span id="statusReadout">STANDBY</span><span id="speedReadout">VELOCITY: 1.00×</span></div>
+          <div class="game-head"><span id="statusReadout">STANDBY</span><span id="speedReadout">SPEED 1.00×</span></div>
           <div id="sceneHost" class="scene-host" aria-label="3D drone ring course">
-            <div class="scene-caption" aria-hidden="true">HANGAR 07 <span>INDOOR FLIGHT RANGE</span></div>
+            <div class="scene-caption" aria-hidden="true">HANGAR 07</div>
             <div id="overlay" class="overlay visible">
               <div class="overlay-card">
-                <p class="panel-label">FLIGHT SYSTEM / READY</p>
-                <h2 id="overlayTitle">COURSE STANDBY</h2>
-                <p id="overlayText">Pass through 12 rings. You have three strikes.</p>
-                <button id="overlayButton" class="primary" type="button">START COURSE</button>
+                <h2 id="overlayTitle">TRAINING</h2>
+                <p id="overlayText">Fly through the gold ring.</p>
+                <button id="overlayButton" class="primary" type="button">START</button>
               </div>
             </div>
           </div>
-          <div class="control-bar"><button id="startButton" class="primary" type="button">START COURSE</button><button id="pauseButton" type="button" disabled>PAUSE</button><button id="resetButton" type="button">RESET</button></div>
+          <div class="control-bar"><button id="startButton" class="primary" type="button">START</button><button id="pauseButton" type="button" disabled>PAUSE</button><button id="resetButton" type="button">RESET</button></div>
         </div>
-        <p class="game-help">Mouse to steer <span>·</span> Touch and drag <span>·</span> Aim through the amber gate</p>
+        <p class="game-help">Move the mouse or drag to steer.</p>
       </section>
-      <aside class="console" aria-label="Flight configuration">
-        <div class="console-title"><span>FLIGHT PROFILE</span><span>01—03</span></div>
-        <div class="mode-switch"><button id="trainingMode" class="mode-button active" type="button" aria-pressed="true"><small>01</small><span>Training<em>12 gates / 3 strikes</em></span><b>↗</b></button><button id="timeAttackMode" class="mode-button" type="button" aria-pressed="false"><small>02</small><span>Time Attack<em>12 gates / 1 strike</em></span><b>↗</b></button><button id="endlessMode" class="mode-button" type="button" aria-pressed="false"><small>03</small><span>Endless<em>Infinite gates / 1 strike</em></span><b>↗</b></button></div>
-        <p id="modeDescription">TRAINING // generous rings, three strikes, responsive controls.</p>
-        <div class="flight-status"><p class="panel-label">FLIGHT COMPUTER</p><p id="statusBox" role="status">Flight computer ready.</p></div>
-        <button id="audioButton" type="button" aria-pressed="true">AMBIENT: ON</button>
-        <label class="quality-control" for="qualitySelect">RENDER QUALITY<select id="qualitySelect"><option value="auto">Auto</option><option value="high">High</option><option value="low">Low</option></select></label>
-        <details><summary>Pilot briefing <span>+</span></summary><p>Guide the drone through the amber gate. Touch the frame or miss a checkpoint and you lose a strike.</p><p>Training allows three strikes. Time Attack uses smaller gates. Endless keeps accelerating until your first mistake.</p><p>Move the mouse within the flight window, or press and drag on touchscreens. Pause freezes the course; reset returns to the start.</p></details>
-        <div class="legend"><span><i></i> NEXT CHECKPOINT</span><span><i></i> UPCOMING GATES</span></div>
-        <p class="signature">W.ZC — EXPERIMENTAL SYSTEMS<br>SMALL DRONE. QUESTIONABLE CERTIFICATION.</p>
+      <aside class="console" aria-label="Flight settings">
+        <div class="console-title"><span>MODE</span></div>
+        <div class="mode-switch"><button id="trainingMode" class="mode-button active" type="button" aria-pressed="true"><small>01</small><span>Training<em>12 rings · 3 lives</em></span><b>↗</b></button><button id="timeAttackMode" class="mode-button" type="button" aria-pressed="false"><small>02</small><span>Time Attack<em>12 rings · 1 life</em></span><b>↗</b></button><button id="endlessMode" class="mode-button" type="button" aria-pressed="false"><small>03</small><span>Endless<em>∞ rings · 1 life</em></span><b>↗</b></button></div>
+        <p id="modeDescription">Wide rings. Easy pace.</p>
+        <div class="flight-status"><p id="statusBox" role="status">A miss or crash costs one life.</p></div>
+        <button id="audioButton" type="button" aria-pressed="true">AUDIO ON</button>
+        <label class="quality-control" for="qualitySelect">QUALITY<select id="qualitySelect"><option value="auto">Auto</option><option value="high">High</option><option value="low">Low</option></select></label>
+        <details><summary>How to play <span>+</span></summary><p>Steer through the gold ring. Hit the rim or miss the ring and you lose a life.</p><p>Beat your time in Training or Time Attack. In Endless, clear as many rings as you can.</p></details>
+        <div class="legend"><span><i></i> NEXT RING</span><span><i></i> AHEAD</span></div>
+        <p class="signature">SMALL DRONE. QUESTIONABLE CERTIFICATION.</p>
       </aside>
     </div>
   </main>
