@@ -8,11 +8,11 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>Drone Simulator · WZC</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛸</text></svg>">
-  <link rel="stylesheet" href="style.css?v=hangar-1">
+  <link rel="stylesheet" href="style.css?v=daylight-2">
 </head>
 <body>
   <main class="shell">
-    <header class="topbar"><a href="https://wzzzodiac.github.io/" class="brand">W.ZC <span>/ HUB</span></a><h1>Drone Simulator</h1><a href="https://github.com/wzzzodiac/drone-simulator" target="_blank" rel="noreferrer">Source ↗</a></header>
+    <header class="topbar"><a href="https://wzzzodiac.github.io/" class="brand">W.ZC <span>/ HUB</span></a><h1><svg viewBox="0 0 42 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><circle cx="8" cy="7" r="5"/><circle cx="34" cy="7" r="5"/><circle cx="8" cy="23" r="5"/><circle cx="34" cy="23" r="5"/><path d="M12 9 30 21M12 21 30 9"/><rect x="17" y="9" width="8" height="12" rx="3" fill="currentColor"/></svg> Drone Simulator</h1><a href="https://github.com/wzzzodiac/drone-simulator" target="_blank" rel="noreferrer">Source ↗</a></header>
     <div class="layout">
       <section class="flight-panel" aria-label="Flight deck">
         <div class="hud-strip">
@@ -24,32 +24,27 @@
         <div class="game-card">
           <div class="game-head"><span id="statusReadout">STANDBY</span><span id="speedReadout">SPEED 1.00×</span></div>
           <div id="sceneHost" class="scene-host" aria-label="3D drone ring course">
-            <div class="scene-caption" aria-hidden="true">HANGAR 07</div>
-            <div id="overlay" class="overlay visible">
+            <div id="overlay" class="overlay visible ready">
               <div class="overlay-card">
                 <h2 id="overlayTitle">TRAINING</h2>
-                <p id="overlayText">Fly through the gold ring.</p>
+                <p id="overlayText"></p>
                 <button id="overlayButton" class="primary" type="button">START</button>
               </div>
             </div>
           </div>
           <div class="control-bar"><button id="startButton" class="primary" type="button">START</button><button id="pauseButton" type="button" disabled>PAUSE</button><button id="resetButton" type="button">RESET</button></div>
         </div>
-        <p class="game-help">Move the mouse or drag to steer.</p>
       </section>
       <aside class="console" aria-label="Flight settings">
         <div class="console-title"><span>MODE</span></div>
         <div class="mode-switch"><button id="trainingMode" class="mode-button active" type="button" aria-pressed="true"><small>01</small><span>Training<em>12 rings · 3 lives</em></span><b>↗</b></button><button id="timeAttackMode" class="mode-button" type="button" aria-pressed="false"><small>02</small><span>Time Attack<em>12 rings · 1 life</em></span><b>↗</b></button><button id="endlessMode" class="mode-button" type="button" aria-pressed="false"><small>03</small><span>Endless<em>∞ rings · 1 life</em></span><b>↗</b></button></div>
-        <p id="modeDescription">Wide rings. Easy pace.</p>
-        <div class="flight-status"><p id="statusBox" role="status">A miss or crash costs one life.</p></div>
+        <div class="sr-only"><p id="statusBox" role="status"></p></div>
         <button id="audioButton" type="button" aria-pressed="true">AUDIO ON</button>
         <label class="quality-control" for="qualitySelect">QUALITY<select id="qualitySelect"><option value="auto">Auto</option><option value="high">High</option><option value="low">Low</option></select></label>
-        <details><summary>How to play <span>+</span></summary><p>Steer through the gold ring. Hit the rim or miss the ring and you lose a life.</p><p>Beat your time in Training or Time Attack. In Endless, clear as many rings as you can.</p></details>
-        <div class="legend"><span><i></i> NEXT RING</span><span><i></i> AHEAD</span></div>
-        <p class="signature">SMALL DRONE. QUESTIONABLE CERTIFICATION.</p>
+        <details><summary>How to play <span>+</span></summary><p>Move the mouse or drag to fly through the gold ring. A miss costs one life.</p><p>Training and Time Attack track your fastest time. Endless counts rings.</p></details>
       </aside>
     </div>
   </main>
-  <script type="module" src="boot.js?v=hangar-1"></script>
+  <script type="module" src="boot.js?v=daylight-2"></script>
 </body>
 </html>

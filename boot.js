@@ -1,4 +1,5 @@
-import('./script.js?v=hangar-1').catch(error=>{
+import('./script.js?v=daylight-2').catch(error=>{
+ document.getElementById('overlay').classList.remove('ready');
  document.getElementById('overlayTitle').textContent='GRAPHICS UNAVAILABLE';
  document.getElementById('overlayText').textContent='WebGL 2 required. Enable hardware acceleration or try another browser.';
  document.getElementById('overlayButton').textContent='RELOAD REQUIRED';
